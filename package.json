@@ -1,0 +1,81 @@
+{
+  "name": "college-website-desktop-app",
+  "version": "1.0.0",
+  "description": "Desktop application for college website with secure credential storage and auto-login",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "create-icon": "node create-icon.js",
+    "prebuild": "npm run create-icon",
+    "build": "set NODE_ENV=production && electron-builder",
+    "build:win": "set NODE_ENV=production && electron-builder --win",
+    "build:dir": "electron-builder --dir"
+  },
+  "keywords": [
+    "electron",
+    "college",
+    "desktop-app"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^26.0.12",
+    "png-to-ico": "^3.0.1",
+    "sharp": "^0.34.4",
+    "dotenv": "^17.2.3"
+  },
+  "dependencies": {
+    "electron-settings": "^4.0.4"
+  },
+  "build": {
+    "appId": "com.vtopcc.app",
+    "productName": "VToPCC",
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "credentialManager.js",
+      "config.js",
+      "splash.html",
+      "logo.jpg",
+      "icon.ico",
+      "package.json",
+      "node_modules/electron-settings/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/electron-settings/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico",
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "VToPCC",
+      "license": "LICENSE.txt",
+      "perMachine": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
