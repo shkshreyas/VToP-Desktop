@@ -1,27 +1,15 @@
-# Dependencies
+# Tauri
+src-tauri/target/
+src-tauri/WixTools/
+
+# Node
 node_modules/
-
-# Build output
 dist/
-build/
 
-# Environment variables (contains credentials)
+# Env
 .env
+.env.*
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Logs
-*.log
-npm-debug.log*
-
-# Electron settings
-electron-settings/
-
-.kiro
-.vscode
