@@ -1,1 +1,1 @@
-{}
+{"vtop":{"identifier":"vtop","description":"Allow VToP portal webview to call Tauri commands","remote":{"urls":["https://vtopcc.vit.ac.in/**"]},"local":true,"permissions":["core:default","shell:default"]}}

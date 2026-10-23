@@ -1,3 +1,2 @@
-mod credentials;
-
-pub use credentials::*;
+pub mod ai;
+pub mod credentials;

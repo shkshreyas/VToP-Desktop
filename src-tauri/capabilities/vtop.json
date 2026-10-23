@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "vtop",
+  "description": "Allow VToP portal webview to call Tauri commands",
+  "remote": {
+    "urls": ["https://vtopcc.vit.ac.in/**"]
+  },
+  "permissions": [
+    "core:default",
+    "shell:default"
+  ]
+}
